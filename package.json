@@ -4,8 +4,8 @@
   "description": "Wanderlust - a full-stack MERN-adjacent (Express + MongoDB + EJS) travel listings platform with authentication, image uploads, reviews, and category-based search.",
   "main": "app.js",
   "engines": {
-    "node": "22.19.0"
-  },
+  "node": "20.x"
+},
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
