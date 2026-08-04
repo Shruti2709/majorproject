@@ -1,0 +1,62 @@
+<style>
+  .search-btn {
+    background-color: #ff4757;
+    color: white;
+    border-radius: 999px;
+    padding: 0 1.1rem;
+    font-weight: 600;
+  }
+  .search-btn:hover {
+    background-color: #e6394a;
+    color: white;
+  }
+  .search-btn i {
+    margin-right: 0.5rem;
+  }
+  .search-inp {
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.92rem;
+    border: 1px solid #e7e7ee;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/listings">
+      <i class="fa-solid fa-compass"></i><span class="brand-text">Wanderlust</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+        <% if (currUser) { %>
+          <a class="nav-link" href="/listings/new">Host your home</a>
+        <% } %>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/listings" method="get">
+          <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search destinations" />
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>Search
+          </button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <% if (currUser) { %>
+          <a class="nav-link nav-cta" href="/listings/new">Create New Listing</a>
+          <a class="nav-link" href="/logout">Logout</a>
+        <% } else { %>
+          <a class="nav-link" href="/signup">Sign up</a>
+          <a class="nav-link nav-cta" href="/login">Login</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

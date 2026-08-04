@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderLust | Discover your next stay</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/cover.css">
+</head>
+<body>
+
+  <div class="cover-page">
+
+    <!-- floating glows for depth -->
+    <div class="cover-glow cover-glow--one"></div>
+    <div class="cover-glow cover-glow--two"></div>
+
+    <nav class="cover-nav">
+      <a class="cover-brand" href="/">
+        <i class="fa-solid fa-compass"></i>
+        <span>Wanderlust</span>
+      </a>
+      <div class="cover-nav-links">
+        <% if (typeof currUser !== 'undefined' && currUser) { %>
+          <a href="/listings" class="cover-link">Explore</a>
+          <a href="/logout" class="cover-link">Logout</a>
+        <% } else { %>
+          <a href="/login" class="cover-link">Login</a>
+          <a href="/signup" class="cover-btn-outline">Sign up</a>
+        <% } %>
+      </div>
+    </nav>
+
+    <main class="cover-hero">
+      <p class="cover-kicker"><i class="fa-solid fa-earth-americas"></i> Homes, cabins &amp; castles in 190+ destinations</p>
+
+      <h1 class="cover-title">
+        Wander far.<br>
+        <span class="cover-title-accent">Stay wonderful.</span>
+      </h1>
+
+      <p class="cover-subtitle">
+        Wanderlust is where hosts and travelers meet — handpicked stays, honest reviews,
+        and a booking experience that feels like home before you even arrive.
+      </p>
+
+      <div class="cover-cta">
+        <a href="/listings" class="cover-btn-primary">
+          <i class="fa-solid fa-magnifying-glass"></i> Explore stays
+        </a>
+        <a href="/listings/new" class="cover-btn-secondary">
+          <i class="fa-solid fa-house-chimney"></i> Host your home
+        </a>
+      </div>
+
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <span class="cover-stat-num">12K+</span>
+          <span class="cover-stat-label">Unique stays</span>
+        </div>
+        <div class="cover-stat">
+          <span class="cover-stat-num">190+</span>
+          <span class="cover-stat-label">Countries</span>
+        </div>
+        <div class="cover-stat">
+          <span class="cover-stat-num">4.8<i class="fa-solid fa-star cover-star"></i></span>
+          <span class="cover-stat-label">Avg. rating</span>
+        </div>
+      </div>
+    </main>
+
+    <div class="cover-cards">
+      <div class="cover-float-card cover-float-card--a">
+        <i class="fa-solid fa-mountain-city"></i>
+        <div>
+          <strong>Iconic Cities</strong>
+          <span>Stay steps from it all</span>
+        </div>
+      </div>
+      <div class="cover-float-card cover-float-card--b">
+        <i class="fa-solid fa-person-swimming"></i>
+        <div>
+          <strong>Amazing Pools</strong>
+          <span>Dive into your getaway</span>
+        </div>
+      </div>
+      <div class="cover-float-card cover-float-card--c">
+        <i class="fa-solid fa-campground"></i>
+        <div>
+          <strong>Camping</strong>
+          <span>Sleep under the stars</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-scroll-cue">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

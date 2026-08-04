@@ -1,0 +1,51 @@
+{
+  "name": "wanderlust",
+  "version": "1.0.0",
+  "description": "Wanderlust - a full-stack MERN-adjacent (Express + MongoDB + EJS) travel listings platform with authentication, image uploads, reviews, and category-based search.",
+  "main": "app.js",
+  "engines": {
+    "node": "22.19.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "data:init": "node init/index.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "mongoose",
+    "ejs",
+    "nodejs",
+    "airbnb-clone",
+    "wanderlust"
+  ],
+  "author": "Shruti",
+  "license": "MIT",
+  "dependencies": {
+    "cloudinary": "^1.41.3",
+    "compression": "^1.8.1",
+    "connect-flash": "^0.1.1",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.6.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.3.0",
+    "joi": "^18.0.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.19.0",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "passport-local-mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

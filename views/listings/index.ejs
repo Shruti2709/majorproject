@@ -1,0 +1,102 @@
+<% layout('/layouts/boilerplate') %>
+
+<div class="hero-banner">
+  <div class="hero-glow"></div>
+  <h1>Find your next stay, anywhere in the world</h1>
+  <p class="mt-2 mb-0">Handpicked homes, cabins, castles and more — explore by category or search a destination above.</p>
+</div>
+
+<div id="filters">
+  <div class="filter active" data-filter="all"><i class="fa-solid fa-border-all"></i><p>All</p></div>
+  <div class="filter" data-filter="trending"><i class="fa-solid fa-fire"></i><p>Trending</p></div>
+  <div class="filter" data-filter="rooms"><i class="fa-solid fa-bed"></i><p>Rooms</p></div>
+  <div class="filter" data-filter="iconic"><i class="fa-solid fa-mountain-city"></i><p>Iconic Cities</p></div>
+  <div class="filter" data-filter="mountains"><i class="fa-solid fa-mountain"></i><p>Mountains</p></div>
+  <div class="filter" data-filter="castles"><i class="fa-solid fa-chess-rook"></i><p>Castles</p></div>
+  <div class="filter" data-filter="pools"><i class="fa-solid fa-person-swimming"></i><p>Amazing Pools</p></div>
+  <div class="filter" data-filter="camping"><i class="fa-solid fa-campground"></i><p>Camping</p></div>
+  <div class="filter" data-filter="farms"><i class="fa-solid fa-cow"></i><p>Farms</p></div>
+  <div class="filter" data-filter="arctic"><i class="fa-solid fa-snowflake"></i><p>Arctic</p></div>
+  <div class="filter" data-filter="domes"><i class="fa-solid fa-igloo"></i><p>Domes</p></div>
+  <div class="filter" data-filter="boats"><i class="fa-solid fa-ship"></i><p>Boats</p></div>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+    </div>
+  </div>
+</div>
+
+<div class="listings-grid">
+  <% if (listings.length === 0) { %>
+    <div class="empty-state">
+      <i class="fa-solid fa-map-location-dot"></i>
+      <p class="mb-0">No listings found for "<%= typeof query !== 'undefined' && query ? query : (category && category !== 'all' ? category : '') %>".</p>
+      <p class="text-muted small">Try a different category or clear your search.</p>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+      <% for(let listing of listings) { %>
+        <a href="/listings/<%= listing._id %>" class="listing-link" data-category="<%= listing.category %>">
+          <div class="card col listing-card">
+            <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image">
+            <div class="card-body">
+              <p class="card-text">
+                <b><%= listing.title %></b><br>
+                <span class="price-tag">₹<%= listing.price.toLocaleString("en-IN") %> /night</span>
+              </p>
+              <i class="tax-info"> +18% GST</i>
+            </div>
+          </div>
+        </a>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  const taxSwitch = document.getElementById("switchCheckDefault");
+  taxSwitch.addEventListener("click", () => {
+    document.querySelectorAll(".tax-info").forEach(info => {
+      info.style.display = info.style.display !== "inline" ? "inline" : "none";
+    });
+  });
+
+  const filters = document.querySelectorAll(".filter");
+  const listingsGrid = document.querySelector(".listings-grid");
+
+  function emptyStateHTML(label) {
+    return `
+      <div class="empty-state">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <p class="mb-0">No listings found for "${label}".</p>
+        <p class="text-muted small">Try a different category.</p>
+      </div>
+    `;
+  }
+
+  filters.forEach(filter => {
+    filter.addEventListener("click", async () => {
+      const selected = filter.dataset.filter;
+      filters.forEach(f => f.classList.remove("active"));
+      filter.classList.add("active");
+
+      try {
+        const res = await fetch(`/listings?category=${selected}`);
+        const html = await res.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const newGrid = doc.querySelector(".listings-grid");
+        if (newGrid && newGrid.innerHTML.trim()) {
+          listingsGrid.innerHTML = newGrid.innerHTML;
+        } else {
+          listingsGrid.innerHTML = emptyStateHTML(selected);
+        }
+      } catch (err) {
+        console.error(err);
+        listingsGrid.innerHTML = emptyStateHTML(selected);
+      }
+    });
+  });
+</script>
